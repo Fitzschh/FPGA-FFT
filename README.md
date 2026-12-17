@@ -130,7 +130,7 @@ For example:
 
 $$
  \begin{aligned} 
- t_0 = 0 \\ 
+ t_0 = 0 \quad \\ 
  t_1 = 0.125 \\ 
  t_2 = 0.250 \\ 
  t_3 = 0.375 \\ 
@@ -247,13 +247,13 @@ Our FFT observes one second of signal data.
 The frequency spacing between consecutive FFT bins is:
 
 $$
-\delta f = \frac{f_s}{N}
+\Delta f = \frac{f_s}{N}
 $$
 
 Therefore:
 
 $$
-\delta f = \frac{8}{8} = 1Hz
+\Delta f = \frac{8}{8} = 1Hz
 $$
 
 This means our FFT frequency bins are spaced 1Hz apart.
@@ -263,4 +263,19 @@ For this particular example, the bins represent:
 $$
 0, 1, 2, 3, 4, 5, 6, 7 Hz
 $$
+
+Why is the number of samples so important and why does it matter?
+
+Let's consider two configurations.
+
+| Labels $\qquad$ | $\qquad$ Configuration A $\qquad$ | $\qquad$ Configuration B $\qquad$ |
+| :--- | :---: | ---: |
+| Sampling frequency | 1000Hz | 1000Hz|
+| Number of samples | 100 | 1000 |
+| Frequency resolution | 10Hz | 1Hz |
+| Solution | $\Delta f = \frac{1000}{100} = 10Hz$ | $\Delta f = \frac{1000}{1000} = 1Hz |
+
+Both systems sample at the same rate.
+
+However, Configuration B collects ten times more samples. Consequently, it can distinguish more closely spaced frequency components, assuming suitable signal conditions. This is one of the reasons FFT size matters.
 
