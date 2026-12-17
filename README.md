@@ -55,7 +55,7 @@ It may still be quite vague for now, but it makes sense later on.
 
 Since our FPGA operates on digital values, we are interested in a discrete version of Fourier analysis.
 
-This is called the Discrete Fourier Transform.
+This is called the Discrete Fourier Transform (DFT).
 
 Its mathematical definition is:
 
@@ -66,10 +66,49 @@ $$
 We first understand its components:
 
 | Symbol | Meaning |
+| :--- | ---: |
 | $x[n]$ | Input sample |
 | $X[k]$ | Output frequency component |
 | $N$ | Total number of samples |
 | $n$ | Input sample index |
 | $k$ | Frequency bin index |
 | $e^{\frac -{j2\pi kn}{N}}$ | Complex mathematical factor |
+
+Before we proceed further toward Fourier Transform, we must first introduce the basics.
+
+#### <ins>Signals and Sampling</ins>
+
+Recall that our goal is to take a sequence of numerical values, process them through an FPGA, and obtain information about the frequencies contained in those values.
+
+But where exactly do those numbers come from?
+
+Now we start with understanding what a signal is
+
+A signal is a quantity that changes according to another variable, commonly time. For example, consider the voltage produced by a radio receiver. 
+
+At one moment, the voltage might be $1V$. A little later, it might be $0.5V$. Then it might be $-1V$.
+
+We can represent this changing voltage mathematically as:
+
+$$
+x(t)
+$$
+
+Where:
+- $x$ represents the signal's value.
+- $t$ represent time.
+
+For example, a simple sinusoidal signal can be represented as:
+
+$$
+x(t) = sin(2\pi t)
+$$
+
+Consider this figure below
+
+![Sinusoidal Signal Sample Image](images/assets/sinusoidal_signal_img.jpeg)
+
+$$
+\text{Figure 1.1}
+$$
 
