@@ -12,7 +12,7 @@ itself is also a wave, our phones; produces radio waves. They can both transmit 
 
 To be able to understand the mathematical theory of Fast Fourier Transform and how it is applied in engineering, as well as implementing on a Tang Nano 9K FPGA (Field Programmable Gate Array) board. This will be achieved by steadily uncovering the theory behind Discrete Fourier Transform, understanding why the Fast Fourier Transform is essential, and applying it on an FPGA board by first writing a VHDL equivalent of the Fast Fourier Transform. 
 
-### Introducing Fast Fourier Transform
+### <ins>Introducing Fast Fourier Transform</ins>
 
 To initialize this project, we must first understand what we are dealing with and why it exists. Naturally, our first inquiry would be:
 
@@ -50,3 +50,26 @@ To understand further, consider a recording, a sound recording on a phone perhap
 Now Fourier analysis gives us a mathematical way to move between these representations.
 
 It may still be quite vague for now, but it makes sense later on.
+
+#### <ins>The Discrete Fourier Transform</ins>
+
+Since our FPGA operates on digital values, we are interested in a discrete version of Fourier analysis.
+
+This is called the Discrete Fourier Transform.
+
+Its mathematical definition is:
+
+$$
+X[k] = \sum_{n=0}^{N-1} x[n]e^{\frac -{j2\pi kn}{N}}
+$$
+
+We first understand its components:
+
+| Symbol | Meaning |
+| $x[n]$ | Input sample |
+| $X[k]$ | Output frequency component |
+| $N$ | Total number of samples |
+| $n$ | Input sample index |
+| $k$ | Frequency bin index |
+| $e^{\frac -{j2\pi kn}{N}}$ | Complex mathematical factor |
+
