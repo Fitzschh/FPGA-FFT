@@ -129,7 +129,13 @@ Now what is sampling? - Sampling is the process of measuring a continuous signal
 For example:
 
 $$
-\[ \begin{aligned} t_0 &= 0\\ t_1 &= 0.125\\ t_2 &= 0.250\\ t_3 &= 0.375\\ t_4 &= 0.500 \end{aligned} \]
+ \begin{aligned} 
+ t_0 = 0 \\ 
+ t_1 = 0.125 \\ 
+ t_2 = 0.250 \\ 
+ t_3 = 0.375 \\ 
+ t_4 = 0.500 
+ \end{aligned} 
 $$
 
 We then evaluate the original signal at these times.
@@ -204,4 +210,57 @@ Therefore, we take one measurement every millisecond.
 Notice that:
 - Higher sampling frequency means smaller intervals.
 - Lower sampling frequency means larger intervals.
+
+#### <ins>Importance in FFT</ins>
+
+We already have two important concepts:
+1. Sampling frequency $(f_s)$: how frequently we measure the signal.
+2. Number of samples $(N)$: how many measurements we collect.
+
+These two quantities determine something important, which is our frequency resolution. 
+
+Consider an FFT that receives 8 samples.
+
+If our sampling frequency is 8Hz:
+
+$$
+f_s = 8Hz
+$$
+
+The total number of samples is:
+
+$$
+N = 8
+$$
+
+The time required to collect these samples, assuming consecutive samples starting at time zero, is:
+
+$$
+T_{observation} = \frac{N}{f_s}
+$$
+$$
+T_{observation} = \frac{8}{8} = 1 \text{ second}
+$$
+
+Our FFT observes one second of signal data.
+
+The frequency spacing between consecutive FFT bins is:
+
+$$
+\delta f = \frac{f_s}{N}
+$$
+
+Therefore:
+
+$$
+\delta f = \frac{8}{8} = 1Hz
+$$
+
+This means our FFT frequency bins are spaced 1Hz apart.
+
+For this particular example, the bins represent:
+
+$$
+0, 1, 2, 3, 4, 5, 6, 7 Hz
+$$
 
