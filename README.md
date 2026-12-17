@@ -60,7 +60,7 @@ This is called the Discrete Fourier Transform (DFT).
 Its mathematical definition is:
 
 $$
-X[k] = \sum_{n=0}^{N-1} x[n]e^{\frac -{j2\pi kn}{N}}
+X[k] = \sum_{n=0}^{N-1} x[n]e^{-\frac{j2\pi kn}{N}}
 $$
 
 We first understand its components:
@@ -72,17 +72,19 @@ We first understand its components:
 | $N$ | Total number of samples |
 | $n$ | Input sample index |
 | $k$ | Frequency bin index |
-| $e^{\frac -{j2\pi kn}{N}}$ | Complex mathematical factor |
+| $e^{-\frac{j2\pi kn}{N}}$ | Complex mathematical factor |
 
 Before we proceed further toward Fourier Transform, we must first introduce the basics.
 
-#### <ins>Signals and Sampling</ins>
+### <ins>Signals and Sampling</ins>
 
 Recall that our goal is to take a sequence of numerical values, process them through an FPGA, and obtain information about the frequencies contained in those values.
 
 But where exactly do those numbers come from?
 
 Now we start with understanding what a signal is
+
+#### <ins>Signals</ins>
 
 A signal is a quantity that changes according to another variable, commonly time. For example, consider the voltage produced by a radio receiver. 
 
@@ -111,4 +113,50 @@ Consider this figure below
 $$
 \text{Figure 1.1}
 $$
+
+As we can see on $\text{Figure 1.1}$, notice that the signal continuously changes. At every possible instant in time, we can theoretically determine its value.
+
+This is called a **continuous-time signal**.
+
+Notice that it says continuous. Time is not restricted to particular intervals. We can evaluate the signal at $t = 0.1$, $t = 0.15$, $t = 0.153$, or any other valid instant.
+
+However, our FPGA does not operate this way. It operates on digital values. This is where sampling is introduced.
+
+#### <ins>Sampling</ins>
+
+Now what is sampling? - Sampling is the process of measuring a continuous signal at specific intervals. Imagine measuring the voltage of our sine wave every 0.125 seconds. Instead of observing every possible point, we only record selected points. 
+
+For example:
+
+$$
+\[ \begin{aligned} t_0 = 0\\ t_1 = 0.125\\ t_2 = 0.250\\ t_3 = 0.375\\ t_4 = 0.500 \end{aligned} \]
+$$
+
+We then evaluate the original signal at these times.
+
+For our signal:
+
+$$
+x(t) = sin(2\pi t)
+$$
+
+We obtain:
+
+| Time | Calculation | $\qquad \qquad \qquad$ Measured value |
+| :--- | :---: | ---: |
+|0|$sin(0)$|$0$|
+|0.125|$sin(\frac{\pi}{4})$|$0.7071$|
+|0.250|$sin(\frac{\pi}{2})$|$1$|
+|0.375|$sin(\frac{3\pi}{4})$|$0.7071$|
+|0.500|$sin(\pi)$|$0$|
+
+We now have a collection of numbers instead of a continuously changing signal.
+
+$$
+x = [0, 0.7071, 1, 0.7071, 0]
+$$
+
+This is the fundamental idea behind digital signal processing. We take something that changes continuously and represent it through discrete measurements. Which is what our FPGA will be processing, not the original continuous waveform.
+
+
 
