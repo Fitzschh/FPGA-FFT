@@ -129,7 +129,7 @@ Now what is sampling? - Sampling is the process of measuring a continuous signal
 For example:
 
 $$
-\[ \begin{aligned} t_0 = 0\\ t_1 = 0.125\\ t_2 = 0.250\\ t_3 = 0.375\\ t_4 = 0.500 \end{aligned} \]
+\[ \begin{aligned} t_0 &= 0\\ t_1 &= 0.125\\ t_2 &= 0.250\\ t_3 &= 0.375\\ t_4 &= 0.500 \end{aligned} \]
 $$
 
 We then evaluate the original signal at these times.
@@ -158,5 +158,50 @@ $$
 
 This is the fundamental idea behind digital signal processing. We take something that changes continuously and represent it through discrete measurements. Which is what our FPGA will be processing, not the original continuous waveform.
 
+#### <ins>Sampling Frequency</ins>
 
+Sampling frequency tells us how many measurements we take per second. It is represented as:
+
+$$
+f_s
+$$
+
+Its unit is Hertz (Hz).
+
+For example:
+
+| Sampling frequency | Meaning |
+| :--- | ---: |
+| 1Hz | 1 sample per second |
+| 10Hz | 10 samples per second |
+| 100Hz | 100 samples per second |
+| 1000Hz | 1000 samples per second |
+| 1MHz | 1000000 samples per second |
+
+If we sample a signal 1000 times per second, our sampling frequency is:
+
+$$
+f_s = 1000Hz
+$$
+
+The interval between two consecutive samples is called the sampling period:
+
+$$
+T_s = \frac{1}{f_s}
+$$
+
+For our example:
+
+$$
+T_s = \frac{1}{1000}
+$$
+$$
+T_s = 0.001 \text{seconds}
+$$
+
+Therefore, we take one measurement every millisecond.
+
+Notice that:
+- Higher sampling frequency means smaller intervals.
+- Lower sampling frequency means larger intervals.
 
