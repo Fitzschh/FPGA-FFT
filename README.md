@@ -29,3 +29,24 @@ x = [1, 0, -1, 0, 1, 0, -1, 0]
 $$
 
 These are eight measurements taken at equally spaced time intervals.
+
+We have a sequence of numbers, but there is something important we don't immediately know:
+
+$$
+\text{What frequencies are present in this signal?}
+$$
+
+This is the fundamental problem that Fourier analysis answers.
+
+There are two ways of looking at a signal:
+
+1. Time domain - How the signal changes over time.
+2. Frequency domain - Which frequencies make up the signal.
+
+To understand further, consider a recording, a sound recording on a phone perhaps.
+- In the time domain, we see how the air pressure changes over time.
+- In the frequency domain, we see different frequencies contributing to that sound.
+
+Now Fourier analysis gives us a mathematical way to move between these representations.
+
+It may still be quite vague for now, but it makes sense later on.
