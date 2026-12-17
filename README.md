@@ -130,7 +130,7 @@ For example:
 
 $$
  \begin{aligned} 
- t_0 = 0 \quad \\ 
+ t_0 = 0 \qquad \\ 
  t_1 = 0.125 \\ 
  t_2 = 0.250 \\ 
  t_3 = 0.375 \\ 
@@ -273,9 +273,54 @@ Let's consider two configurations.
 | Sampling frequency | 1000Hz | 1000Hz|
 | Number of samples | 100 | 1000 |
 | Frequency resolution | 10Hz | 1Hz |
-| Solution | $\Delta f = \frac{1000}{100} = 10Hz$ | $\Delta f = \frac{1000}{1000} = 1Hz |
+| Solution | $\Delta f = \frac{1000}{100} = 10Hz$ | $\Delta f = \frac{1000}{1000} = 1Hz$ |
 
 Both systems sample at the same rate.
 
 However, Configuration B collects ten times more samples. Consequently, it can distinguish more closely spaced frequency components, assuming suitable signal conditions. This is one of the reasons FFT size matters.
+
+#### <ins>Nyquist Frequency</ins>
+
+This is also one of the other problems that we need to understand for FFT.
+
+Suppose our signal contains a frequency of 100Hz. What happens if we sample it at only 100 samples per second? We would be taking only one measurement per cycle. That is insufficient to reliably reconstruct the original sinusoidal signal.
+
+This brings us to the Nyquist-Shannon sampling theorem. For a band-limited signal, the sampling frequency must satisfy:
+
+$$
+f_s > 2f_{max}
+$$
+
+Where:
+- $f_s$ is the sampling frequency.
+- f_{max} is the highest frequency we want to represent.
+
+The Nyquist frequency is:
+
+$$
+f_N = \frac{f_s}{2}
+$$
+
+For example, if:
+
+$$
+f_s = 1000Hz
+$$
+
+Then:
+
+$$
+f_N = 500Hz
+$$
+
+Frequencies above 500Hz cannot be uniquely distinguished from lower frequencies using these samples alone.
+
+This phenomenon is called aliasing.
+
+![Aliasing Sample Image](images/assets/aliasing_img.jpeg)
+
+$$
+\text{Figure 1.2}
+$$
+
 
