@@ -295,6 +295,79 @@ Where:
 - $f_s$ is the sampling frequency.
 - f_{max} is the highest frequency we want to represent.
 
+We need to understand why this condition exists, what happens when we violate it.
+
+Recall that,
+
+A continuous-time signal can be represented as:
+
+$$
+x(t) = sin(2\pi ft)
+$$
+
+Where:
+- $t$ is time.
+- $f$ is the signal frequency.
+- $2\pi$ is a constant related to a complete cycle.
+
+Suppose we have a 10Hz sinusoidal signal.
+
+This means the signal completes 10 cycles every second.
+
+![Sample Image](example_1_img.jpeg)
+
+$$
+\text{Figure 1.2}
+$$
+
+Consider $\text{Figure 1.2}$, imagine connecting this signal to an ideal analog-to-digital converter (ADC).
+
+The ADC cannot record every possible instant. Instead, it measures the signal at predetermined intervals.
+
+For example, suppose we sample it 100 times per second.
+
+$$
+f_s = 100Hz
+$$
+
+The sampling interval becomes:
+
+$$
+T_s = \frac{1}{100} = 0.01 \text{ seconds}
+$$
+
+Therefore, our ADC records one measurement every 0.01 seconds.
+
+Mathematically, we can describe the sampled signal as:
+
+$$
+x[n] = x(nT_s)
+$$
+
+Substituting our original sinusoid:
+
+$$
+x[n] = sin(2\pi fnT_s)
+$$
+
+Since:
+
+$$
+T_s = \frac{1}{f_s}
+$$
+
+We obtain:
+
+$$
+x[n] = sin(2\pi \frac{f}{f_s}n)
+$$
+
+This equation describes what happens when we convert a continuous-time sinusoidal signal into discrete samples.
+
+Notice that the original continuous frequency $f$ and sampling frequency $f_s$ now appear as a ratio. The ratio determines how the sampled sinusoid behaves.
+
+
+
 The Nyquist frequency is:
 
 $$
@@ -320,7 +393,7 @@ This phenomenon is called aliasing.
 ![Aliasing Sample Image](images/assets/aliasing_img.jpeg)
 
 $$
-\text{Figure 1.2}
+\text{Figure 1.3}
 $$
 
 
