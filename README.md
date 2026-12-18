@@ -314,7 +314,7 @@ Suppose we have a 10Hz sinusoidal signal.
 
 This means the signal completes 10 cycles every second.
 
-![Sample Image](example_1_img.jpeg)
+![Sample Image](images/assets/example_1_img.jpeg)
 
 $$
 \text{Figure 1.2}
@@ -366,7 +366,64 @@ This equation describes what happens when we convert a continuous-time sinusoida
 
 Notice that the original continuous frequency $f$ and sampling frequency $f_s$ now appear as a ratio. The ratio determines how the sampled sinusoid behaves.
 
+Now what happens when we sample too slowly?
 
+Suppose our original signal is:
+
+$$
+x(t) = sin(2\pi(10)t)
+$$
+
+Its frequency is 10Hz
+
+Consider the following configurations:
+
+**Case A**
+
+Sampling at 100Hz
+
+$$
+f_s = 100Hz
+$$
+$$
+\frac{f_s}{f} = 10
+$$
+
+We get 10 samples per cycle.
+
+**Case B**
+
+Sampling at 20Hz
+
+$$
+f_s = 20Hz
+$$
+$$
+\frac{f_s}{f} = 2
+$$
+
+We get 2 samples per cycle.
+
+**Case C**
+
+Sampling at 15Hz
+
+$$
+f_s = 15Hz
+$$
+$$
+\frac{f_s}{f} = 1.5
+$$
+
+We only get 1.5 samples per cycle
+
+Observe our results.
+
+In Case A, we have plenty of measurements to represent the sinusoid.
+
+In Case B, we are exactly at the theoretical minimum sampling rate for this 10Hz signal.
+
+In Case C, we have insufficient samples to distinguish the original 10Hz sinusoid from another, lower-frequency sinusoid.
 
 The Nyquist frequency is:
 
