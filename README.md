@@ -457,4 +457,68 @@ In Case B, we are exactly at the theoretical minimum sampling rate for this 10Hz
 
 In Case C, we have insufficient samples to distinguish the original 10Hz sinusoid from another, lower-frequency sinusoid.
 
+Now we will examine exactly what happens in Case C.
 
+Our original signal is:
+
+$$
+x(t) = sin(2\pi (10)t)
+$$
+
+And our sampling frequency is:
+
+$$
+f_s = 15Hz
+$$
+
+The sampling period is:
+
+$$
+T_s = \frac{1}{15}
+$$
+
+Recall our discrete sampling equation:
+
+$$
+x[n] = sin(2\pi \frac{f}{f_s} n)
+$$
+
+Substitute the values:
+
+$$
+x[n] = sin(2\pi \frac{10}{15} n)
+$$
+
+Simplifying:
+
+$$
+x[n] = sin(\frac{4\pi}{3} n)
+$$
+
+Now comes the interesting part.
+
+We can rewrite this expression:
+
+$$
+\frac{4\pi}{3} = 2\pi - \frac{2\pi}{3}
+$$
+
+Therefore:
+
+$$
+x[n] = sin(2\pi n - \frac{2\pi}{3} n)
+$$
+
+Using the periodicity of sine:
+
+$$
+sin(2\pi n - 0) = -sin(\theta)
+$$
+
+for integer $n$.
+
+Consequently:
+
+$$
+x[n] = -sin(2\pi \frac{5}{15} n)
+$$
