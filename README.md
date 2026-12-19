@@ -366,6 +366,38 @@ This equation describes what happens when we convert a continuous-time sinusoida
 
 Notice that the original continuous frequency $f$ and sampling frequency $f_s$ now appear as a ratio. The ratio determines how the sampled sinusoid behaves.
 
+So the Nyquist frequency is:
+
+$$
+f_N = \frac{f_s}{2}
+$$
+
+For example, if:
+
+$$
+f_s = 1000Hz
+$$
+
+Then:
+
+$$
+f_N = 500Hz
+$$
+
+Frequencies above 500Hz cannot be uniquely distinguished from lower frequencies using these samples alone.
+
+This phenomenon is called aliasing.
+
+![Aliasing Sample Image](images/assets/aliasing_img.jpeg)
+
+$$
+\text{Figure 1.3}
+$$
+
+Why does aliasing occur?
+
+<ins>**Deriving Aliasing**</ins>
+
 Now what happens when we sample too slowly?
 
 Suppose our original signal is:
@@ -424,33 +456,5 @@ In Case A, we have plenty of measurements to represent the sinusoid.
 In Case B, we are exactly at the theoretical minimum sampling rate for this 10Hz signal.
 
 In Case C, we have insufficient samples to distinguish the original 10Hz sinusoid from another, lower-frequency sinusoid.
-
-The Nyquist frequency is:
-
-$$
-f_N = \frac{f_s}{2}
-$$
-
-For example, if:
-
-$$
-f_s = 1000Hz
-$$
-
-Then:
-
-$$
-f_N = 500Hz
-$$
-
-Frequencies above 500Hz cannot be uniquely distinguished from lower frequencies using these samples alone.
-
-This phenomenon is called aliasing.
-
-![Aliasing Sample Image](images/assets/aliasing_img.jpeg)
-
-$$
-\text{Figure 1.3}
-$$
 
 
